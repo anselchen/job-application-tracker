@@ -1,14 +1,14 @@
 INSERT INTO Applicants (name, email) VALUES
     ('Avery Nguyen', 'avery.nguyen@example.com'),
     ('Jordan Patel','jordan.patel@example.com'),
-    ('Riley Garcia',   'riley.garcia@example.com'),
-    ('Morgan Kim',     'morgan.kim@example.com'),
-    ('Casey Okafor',   'casey.okafor@example.com'),
+    ('Riley Garcia', 'riley.garcia@example.com'),
+    ('Morgan Kim', 'morgan.kim@example.com'),
+    ('Casey Okafor', 'casey.okafor@example.com'),
     ('Taylor Schmidt', 'taylor.schmidt@example.com'),
-    ('Quinn Rossi',    'quinn.rossi@example.com'),
-    ('Priya Haddad',   'priya.haddad@example.com'),
-    ('Mateo Silva',    'mateo.silva@example.com'),
-    ('Sofia Cohen',    'sofia.cohen@example.com');
+    ('Quinn Rossi', 'quinn.rossi@example.com'),
+    ('Priya Haddad', 'priya.haddad@example.com'),
+    ('Mateo Silva', 'mateo.silva@example.com'),
+    ('Sofia Cohen', 'sofia.cohen@example.com');
 
 INSERT INTO Departments (name) VALUES
     ('Engineering'),

@@ -108,6 +108,7 @@ def new_application():
         return show_form(values)
 
     try:
+        #prevent if someone typed ' OR 1=1 --;
         db.session.execute(text("""
             INSERT INTO Applications (statusID, applied_date, userID, jobID)
             VALUES (:statusID, :applied_date, :userID, :jobID)
