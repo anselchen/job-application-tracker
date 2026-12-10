@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<h1>Applications Report</h1>
+
+<form method="get" class="card">
+  <input type="hidden" name="run" value="1">
+  <div class="grid">
+    <div>
+      <label for="start_date">Applied From</label>
+      <input id="start_date" type="date" name="start_date" value="{{ f.start_date or '' }}">
+    </div>
+    <div>
+      <label for="end_date">Applied To</label>
+      <input id="end_date" type="date" name="end_date" value="{{ f.end_date or '' }}">
+    </div>
+    <div>
+      <label for="departmentID">Department</label>
+      <select id="departmentID" name="departmentID">
+        <option value="">All departments</option>
+        {% for d in departments %}
+        <option value="{{ d.departmentID }}" {% if f.departmentID == d.departmentID|string %}selected{% endif %}>
+          {{ d.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="jobID">Job</label>
+      <select id="jobID" name="jobID">
+        <option value="">All jobs</option>
+        {% for j in jobs %}
+        <option value="{{ j.jobID }}" {% if f.jobID == j.jobID|string %}selected{% endif %}>
+          {{ j.title }} ({{ j.department }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px">
+    <label>Status</label>
+    <div class="checks">
+      {% for s in statuses %}
+      <label>
+        <input type="checkbox" name="statusID" value="{{ s.statusID }}"
+               {% if s.statusID in selected_statuses %}checked{% endif %}>
+        {{ s.name }}
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <p style="margin-top: 16px">
+    <button type="submit">Run Report</button>
+    <a class="btn secondary" href="{{ url_for('report') }}">Reset</a>
+  </p>
+</form>
+
+{% if result %}
+  {% set s = result.summary %}
+  <h2>Summary</h2>
+  <div class="stats">
+    <div class="stat">
+      <div class="value">{{ s.total }}</div>
+      <div class="label">Applications</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ s.applicants }}</div>
+      <div class="label">Different applicants</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ "${:,.0f}".format(s.avg_salary) if s.avg_salary is not none else "-" }}</div>
+      <div class="label">Average job salary</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ s.hired }}</div>
+      <div class="label">Hired</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ "%.1f%%"|format(result.hire_rate * 100) if result.hire_rate is not none else "-" }}</div>
+      <div class="label">Hire rate</div>
+    </div>
+  </div>
+
+  <h2>By Status</h2>
+  <table style="max-width: 400px">
+    <tr><th>Status</th><th>Applications</th></tr>
+    {% for r in result.by_status %}
+    <tr><td>{{ r.status }}</td><td>{{ r.total }}</td></tr>
+    {% else %}
+    <tr><td colspan="2">No matching applications.</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Matching Applications ({{ result.rows|length }})</h2>
+  <table>
+    <tr>
+      <th>ID</th><th>Applicant</th><th>Job</th><th>Department</th>
+      <th>Status</th><th>Applied Date</th><th>Salary</th>
+    </tr>
+    {% for r in result.rows %}
+    <tr>
+      <td>{{ r.applicationsID }}</td>
+      <td>{{ r.applicant }}</td>
+      <td>{{ r.job }}</td>
+      <td>{{ r.department }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ r.applied_date }}</td>
+      <td>{{ "${:,}".format(r.salary) if r.salary is not none else "-" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No matching applications.</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}

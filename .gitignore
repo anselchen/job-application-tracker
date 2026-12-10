@@ -1,0 +1,5 @@
+.env
+app.yaml
+__pycache__/
+tempCodeRunnerFile.py
+.DS_Store

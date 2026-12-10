@@ -1,0 +1,13 @@
+runtime: python312
+entrypoint: gunicorn -b :$PORT app:app
+instance_class: F1
+
+automatic_scaling:
+  max_instances: 1
+
+env_variables:
+  DATABASE_URL: "mysql+pymysql://jobtracker-db:YOUR_DB_PASSWORD@/jobtracker?unix_socket=/cloudsql/cs-348-project-514101:us-central1:jobtracker-db"
+  SECRET_KEY: "YOUR_RANDOM_SECRET_KEY"
+
+beta_settings:
+  cloud_sql_instances: cs-348-project-514101:us-central1:jobtracker-db

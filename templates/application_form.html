@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if application_id else "Add" }} Application{% endblock %}
+{% block content %}
+<h1>{% if application_id %}Edit Application #{{ application_id }}{% else %}Add Application{% endif %}</h1>
+
+<form method="post" class="card">
+  <div class="grid">
+    <div>
+      <label for="userID">Applicant</label>
+      <select id="userID" name="userID" required>
+        <option value="">-- choose --</option>
+        {% for a in applicants %}
+        <option value="{{ a.userID }}" {% if form.userID == a.userID|string %}selected{% endif %}>
+          {{ a.name }} ({{ a.email }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="jobID">Job</label>
+      <select id="jobID" name="jobID" required>
+        <option value="">-- choose --</option>
+        {% for j in jobs %}
+        <option value="{{ j.jobID }}" {% if form.jobID == j.jobID|string %}selected{% endif %}>
+          {{ j.title }} ({{ j.department }})
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="statusID">Status</label>
+      <select id="statusID" name="statusID" required>
+        <option value="">-- choose --</option>
+        {% for s in statuses %}
+        <option value="{{ s.statusID }}" {% if form.statusID == s.statusID|string %}selected{% endif %}>
+          {{ s.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="applied_date">Applied Date</label>
+      <input id="applied_date" type="date" name="applied_date" value="{{ form.applied_date }}" required>
+    </div>
+  </div>
+
+  <p style="margin-top: 16px">
+    <button type="submit">{{ "Save Changes" if application_id else "Add Application" }}</button>
+    <a class="btn secondary" href="{{ url_for('list_applications') }}">Cancel</a>
+  </p>
+</form>
+{% endblock %}
